@@ -8,12 +8,14 @@
 - Fetch category, MealList + fetch per category
 - finally / else in catch / setMeals([])
 - Break down components: MealResults, MealCard, ErrorMessage, CategorySelect
+- Add to cart is done, cart state at AppRoutes
 
-## Next task (order)
-1. Make cart as useState() in parent file
 
 ## Being working on (Max 1)
-- Page cart
+- CartPage not yet showing the contents of the cart
+
+## Next task (order)
+1. send cart to CartPage via props, display name, image, and quantity
 
 ## Delayed
 - Race condition (pattern ignore + cleanup)
