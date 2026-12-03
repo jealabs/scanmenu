@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import type { IdParams, MealDetailData } from "../../types";
+import type { IdParams, MealDetailData, MealDetailProps } from "../../types";
 import ErrorMessage from "../components/ErrorMessage";
 
-export default function MealDetail() {
+export default function MealDetail({ onAdd }: MealDetailProps) {
   const { id } = useParams<IdParams>();
   const [meal, setMeal] = useState<MealDetailData | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
@@ -23,7 +23,7 @@ export default function MealDetail() {
       }
 
       const data = await response.json();
-      setMeal(data?.meals?.[0]);
+      setMeal(data.meals?.[0] ?? null);
     } catch (err) {
       if (err instanceof Error) {
         setError(err.message);
@@ -52,6 +52,7 @@ export default function MealDetail() {
         <>
           <h1>{meal?.strMeal}</h1>
           <img src={meal?.strMealThumb} alt={meal?.strMeal} />
+          {meal && <button onClick={() => onAdd(meal)}>Add To Cart</button>}
           <Link to="/">Back</Link>
         </>
       )}

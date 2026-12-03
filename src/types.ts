@@ -1,9 +1,5 @@
-export type Category = {
-  idCategory: number;
-  strCategory: string;
-};
 export type FilterCategory = {
-  idMeal: number;
+  idMeal: string;
   strMeal: string;
   strMealThumb: string;
 };
@@ -37,4 +33,15 @@ export type MealDetailData = {
 
 export type IdParams = {
   id: string;
+};
+
+export type CartItem = {
+  idMeal: string;
+  strMeal: string;
+  strMealThumb: string;
+  quantity: number;
+};
+
+export type MealDetailProps = {
+  onAdd: (meal: MealDetailData) => void;
 };

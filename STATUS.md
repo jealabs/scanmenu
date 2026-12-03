@@ -13,12 +13,14 @@
 1. Make cart as useState() in parent file
 
 ## Being working on (Max 1)
-- Table route React Router 
+- Page cart
 
 ## Delayed
 - Race condition (pattern ignore + cleanup)
 - Provision from TheMealDB
 - Validation about message "Result not found" after hardcode in URLs
+- /pay
+- Context /useReducer
 
 ## Features decision
 - 
@@ -31,3 +33,6 @@
 
 ## End session 17 Nov:
 - Finished for today: Add setUseParams in the MealList to make select based on URLs
+
+## End session 19 Nov:
+- Finished for today: Add fetch and show meal detail

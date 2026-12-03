@@ -1,6 +1,7 @@
-
 export default function CartPage() {
   return (
-    <h1>CartPage</h1>
-  )
+    <>
+      <h1>Cart Page</h1>
+    </>
+  );
 }

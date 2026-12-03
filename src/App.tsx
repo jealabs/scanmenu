@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import type { Category } from "./types";
 import MealList from "./assets/pages/MealList";
+import type { CategorySelectProps } from "./types";
 
 function App() {
-  const [categories, setCategories] = useState<Category[]>([]);
+  const [categories, setCategories] = useState<CategorySelectProps[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -45,13 +45,14 @@ function App() {
       <h1>Data Kategori</h1>
       <ul>
         {categories.map((category) => (
-            <li key={category.idCategory}>{category.idCategory} {category.strCategory}</li>
-
-          ))}
+          <li key={category.idCategory}>
+            {category.idCategory} {category.strCategory}
+          </li>
+        ))}
       </ul>
 
       <section>
-          <MealList />
+        <MealList />
       </section>
     </>
   );
